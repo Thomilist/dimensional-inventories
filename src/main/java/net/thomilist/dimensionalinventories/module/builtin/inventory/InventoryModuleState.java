@@ -1,7 +1,6 @@
 package net.thomilist.dimensionalinventories.module.builtin.inventory;
 
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.EnderChestInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.collection.DefaultedList;
@@ -15,32 +14,43 @@ public class InventoryModuleState
     implements PlayerModuleState
 {
     private static final int ARMOR_SIZE = 4;
-    private static final int MAIN_SIZE = PlayerInventory.MAIN_SIZE;
     private static final int OFF_HAND_SIZE = 1;
-    private static final int ENDER_CHEST_SIZE = new EnderChestInventory().size();
+    private static final int DEFAULT_ENDER_CHEST_SIZE = 27;
 
-    public final DefaultedList<ItemStack> armor = DefaultedList.ofSize(
-        InventoryModuleState.ARMOR_SIZE,
-        ItemStack.EMPTY
-    );
-    public final DefaultedList<ItemStack> main = DefaultedList.ofSize(
-        InventoryModuleState.MAIN_SIZE,
-        ItemStack.EMPTY
-    );
-    public final DefaultedList<ItemStack> offHand = DefaultedList.ofSize(
-        InventoryModuleState.OFF_HAND_SIZE,
-        ItemStack.EMPTY
-    );
-    public final DefaultedList<ItemStack> enderChest = DefaultedList.ofSize(
-        InventoryModuleState.ENDER_CHEST_SIZE,
-        ItemStack.EMPTY
-    );
+    public DefaultedList<ItemStack> armor;
+    public DefaultedList<ItemStack> main;
+    public DefaultedList<ItemStack> offHand;
+    public DefaultedList<ItemStack> enderChest;
+
+    private InventoryModuleState( final int armor_size,
+                                  final int main_size,
+                                  final int off_hand_size,
+                                  final int ender_chest_size )
+    {
+        this.armor = DefaultedList.ofSize( armor_size, ItemStack.EMPTY );
+        this.main = DefaultedList.ofSize( main_size, ItemStack.EMPTY );
+        this.offHand = DefaultedList.ofSize( off_hand_size, ItemStack.EMPTY );
+        this.enderChest = DefaultedList.ofSize( ender_chest_size, ItemStack.EMPTY );
+    }
 
     public InventoryModuleState()
-    { }
+    {
+        this(
+            InventoryModuleState.ARMOR_SIZE,
+            PlayerInventory.MAIN_SIZE,
+            InventoryModuleState.OFF_HAND_SIZE,
+            InventoryModuleState.DEFAULT_ENDER_CHEST_SIZE
+        );
+    }
 
     public InventoryModuleState( final ServerPlayerEntity player )
     {
+        this(
+            InventoryModuleState.ARMOR_SIZE,
+            PlayerInventory.MAIN_SIZE,
+            InventoryModuleState.OFF_HAND_SIZE,
+            player.getEnderChestInventory().size()
+        );
         this.loadFromPlayer( player );
     }
 
