@@ -7,6 +7,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.DimensionArgument;
 import net.minecraft.commands.arguments.GameModeArgument;
@@ -20,12 +21,12 @@ import net.thomilist.dimensionalinventories.module.builtin.pool.DimensionPoolOpe
 
 import java.util.Optional;
 
-import static com.mojang.brigadier.arguments.BoolArgumentType.bool;
-import static com.mojang.brigadier.arguments.StringArgumentType.word;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.arguments.BooleanArgument.bool;
 import static net.minecraft.commands.arguments.DimensionArgument.dimension;
 import static net.minecraft.commands.arguments.GameModeArgument.gameMode;
+import static net.minecraft.commands.arguments.StringArgument.word;
 
 public class Commands
 {
@@ -54,7 +55,7 @@ public class Commands
     public void register( final CommandDispatcher<CommandSourceStack> dispatcher )
     {
         dispatcher.register(literal(DimensionalInventoriesCommand.ROOT.toString())
-            .requires( net.minecraft.commands.Commands.hasPermission( net.minecraft.commands.Commands.LEVEL_OWNERS ))
+            .requires( net.minecraft.commands.Commands.hasPermission( CommandPermissionLevels.LEVEL_OWNERS ))
             .executes(this::printVersion)
             .then(literal(DimensionalInventoriesCommand.LIST_POOLS.toString())
                 .executes(this::listAllDimensionPools))

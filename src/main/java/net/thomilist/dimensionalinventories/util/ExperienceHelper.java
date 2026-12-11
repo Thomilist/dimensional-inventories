@@ -1,7 +1,6 @@
 package net.thomilist.dimensionalinventories.util;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 
 // Code from sf-inc/xp_storage (MIT licence)
 // https://github.com/sf-inc/xp_storage/blob/master/src/main/java/com/github/charlyb01/xpstorage/Utils.java
@@ -16,7 +15,7 @@ public final class ExperienceHelper
 
     public static void setExperience( final ServerPlayer player, final int experience )
     {
-        player.totalExperience = Mth.clamp( experience, 0, Integer.MAX_VALUE );
+        player.totalExperience = Math.clamp( experience, 0, Integer.MAX_VALUE );
         player.experienceLevel = 0;
         player.giveExperienceLevels( ExperienceHelper.getLevelFromExperience_sfinc( experience ) );
         final int deltaExperience = player.totalExperience -
