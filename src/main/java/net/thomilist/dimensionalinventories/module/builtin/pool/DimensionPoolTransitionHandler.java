@@ -9,16 +9,16 @@ import net.thomilist.dimensionalinventories.module.base.config.ConfigModule;
 import net.thomilist.dimensionalinventories.module.base.player.PlayerModule;
 import net.thomilist.dimensionalinventories.module.version.StorageVersion;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.WeakHashMap;
 
 public class DimensionPoolTransitionHandler
 {
     private final StorageVersion storageVersion;
     private final ModuleRegistry<ConfigModule> configModules;
     private final ModuleRegistry<PlayerModule> playerModules;
-    private final Map<Entity, TransitionInfo> lastTransitions = new HashMap<>();
+    private final Map<Entity, TransitionInfo> lastTransitions = new WeakHashMap<>();
 
     public DimensionPoolTransitionHandler( final StorageVersion storageVersion,
                                            final ModuleRegistry<ConfigModule> configModules,
